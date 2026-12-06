@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#000000">
-<title>HUMnoi · ผิวหนังและเนื้อเยื่อ</title>
+<title>PayapA+ · ผิวหนังและเนื้อเยื่อ</title>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1796566049';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1796566661';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -239,7 +239,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 
 
 /* ---------- lock screen ---------- */
-/* ---------- โลโก้ HUMnoi ---------- */
+/* ---------- โลโก้ PayapA+ ---------- */
 .logo{display:inline-flex;align-items:center;gap:.1em;font:800 58px/1 Inter,sans-serif;letter-spacing:-.035em;white-space:nowrap}
 .logo .l1{color:#fff}.logo .l2{background:var(--ac);color:#000;border-radius:.13em;padding:.03em .15em .09em}
 /* ---------- หน้ารหัสผ่าน ---------- */
@@ -320,7 +320,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 <body>
 <div id="lock" hidden>
   <form class="lk-card" id="lkForm" autocomplete="off">
-    <div class="logo"><span class="l1">HUM</span><span class="l2">noi</span></div>
+    <div class="logo"><span class="l1">Payap</span><span class="l2">A+</span></div>
     <h1>Password</h1>
     <label class="lk-f"><span>รหัสผ่าน</span><input id="lkIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="16" placeholder="รหัส 10 หลัก" aria-label="รหัสปลดล็อค" autocomplete="off"></label>
     <div class="lk-act"><button id="lkBtn" type="submit">ENTER</button></div>
@@ -365,13 +365,13 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 <div id="app">
   <header id="hd">
     <div class="hd-top">
-      <b class="ht-b">HUM<span>noi</span> ANATOMY</b>
+      <b class="ht-b">Payap<span>A+</span> ANATOMY</b>
       <nav class="ht-l"><a href="./#sec/all">กระดูก</a><a href="./#sec/m-all">กล้ามเนื้อ</a><a href="#m/skin">ผิวหนัง &amp; เนื้อเยื่อ</a><a href="../prompt/">Prompt ปักหมุด</a></nav>
       <small>เนื้อเยื่อ · ระบบปกคลุมร่างกาย · บทที่ 2</small>
     </div>
     <div class="hd-main">
       <button id="menu" aria-label="แสดง/ซ่อนสารบัญ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <button class="brand" id="brand" aria-label="หน้าแรก"><span class="l1">HUM</span><span class="l2">noi</span></button>
+      <button class="brand" id="brand" aria-label="หน้าแรก"><span class="l1">Payap</span><span class="l2">A+</span></button>
       <form class="search" id="sform" onsubmit="return false"><input id="q" placeholder="ค้นหา เช่น epidermis, melanocyte, ต่อมเหงื่อ" autocomplete="off" enterkeyhint="search"><button type="submit" class="sbtn" aria-label="ค้นหา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></button><div id="res" class="scroll" hidden></div></form>
       <button id="focusBtn" class="hbtn press" title="ซ่อนแถบทั้งหมด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tx">เต็มจอ</span></button>
     </div>
@@ -403,6 +403,6 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 </div>
 <div id="scrim"></div>
 <div id="book" hidden><div class="bar"><div class="bt"><b id="btitle">บทที่ 2 เนื้อเยื่อ · ระบบปกคลุมร่างกาย</b><span id="bfor"></span></div><button class="tbtn" id="bprev" aria-label="หน้าก่อน">‹</button><span id="bnum"></span><button class="tbtn" id="bnext" aria-label="หน้าถัดไป">›</button><button class="tbtn" id="bzout" aria-label="ย่อ">−</button><button class="tbtn" id="bzin" aria-label="ขยาย">+</button><a class="tbtn" id="bpdf" href="tissues.pdf" target="_blank" rel="noopener">PDF</a><button class="tbtn close" id="bclose">ปิด ✕</button></div><div id="bscroll" class="scroll"><img id="bimg" alt="หน้าสไลด์"></div></div>
-<script type="module" src="skin.js?v=1796566049"></script>
+<script type="module" src="skin.js?v=1796566661"></script>
 </body>
 </html>
