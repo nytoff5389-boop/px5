@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#000000">
-<title>HUMnoi</title>
+<title>PayapA+</title>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1796566049';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1796566661';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -239,7 +239,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 
 
 /* ---------- lock screen ---------- */
-/* ---------- โลโก้ HUMnoi ---------- */
+/* ---------- โลโก้ PayapA+ ---------- */
 .logo{display:inline-flex;align-items:center;gap:.1em;font:800 58px/1 Inter,sans-serif;letter-spacing:-.035em;white-space:nowrap}
 .logo .l1{color:#fff}.logo .l2{background:var(--ac);color:#000;border-radius:.13em;padding:.03em .15em .09em}
 /* ---------- หน้ารหัสผ่าน ---------- */
@@ -324,7 +324,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 <body>
 <div id="lock" hidden>
   <form class="lk-card" id="lkForm" autocomplete="off">
-    <div class="logo"><span class="l1">HUM</span><span class="l2">noi</span></div>
+    <div class="logo"><span class="l1">Payap</span><span class="l2">A+</span></div>
     <h1>Password</h1>
     <label class="lk-f"><span>รหัสผ่าน</span><input id="lkIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="16" placeholder="รหัส 10 หลัก" aria-label="รหัสปลดล็อค" autocomplete="off"></label>
     <div class="lk-act"><button id="lkBtn" type="submit">ENTER</button></div>
@@ -335,7 +335,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 </div>
 <div id="loading">
   <div class="sp-in">
-    <div class="logo"><span class="l1">HUM</span><span class="l2">noi</span></div>
+    <div class="logo"><span class="l1">Payap</span><span class="l2">A+</span></div>
     <p class="sp-sub">3D Anatomy · กระดูกและกล้ามเนื้อ</p>
     <div class="sp-bar wait" id="spBar"><i></i></div>
     <div class="sp-row"><b id="spPct"></b></div>
@@ -346,7 +346,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 /* หน้าดาวน์โหลด: เริ่มโหลดไฟล์โมเดลทันทีที่เปิดหน้า (ระหว่างกรอกรหัสก็โหลดอยู่เบื้องหลัง)
    แล้วส่งข้อมูลให้ app.js ใช้ต่อ ไม่ต้องโหลดซ้ำ */
 (function () {
-  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796566049', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796566049', sz: 2333912 }];
+  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796566661', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796566661', sz: 2333912 }];
   var $ = function (i) { return document.getElementById(i); }, got = {}, tot = 0, appReady = false, musOk = false, closed = false, t0 = Date.now();
   F.forEach(function (f) { tot += f.sz; got[f.k] = 0; });
   var mb = function (b) { return (b / 1048576).toFixed(1); };
@@ -426,13 +426,13 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 <div id="app">
   <header id="hd">
     <div class="hd-top">
-      <b class="ht-b">HUM<span>noi</span> ANATOMY</b>
+      <b class="ht-b">Payap<span>A+</span> ANATOMY</b>
       <nav class="ht-l"><button data-go="bone">กระดูก</button><button data-go="mus">กล้ามเนื้อ</button><a href="skin.html">ผิวหนัง &amp; เนื้อเยื่อ</a><button data-bk="1">สมุดสรุปกระดูก</button><button data-bk="1:1">สไลด์ EP.1</button><button data-bk="2:1">สไลด์ EP.2</button><a href="../prompt/">Prompt ปักหมุด</a></nav>
       <small id="brandSub">ระบบกระดูกโครงร่าง · บทที่ 3</small>
     </div>
     <div class="hd-main">
       <button id="menu" aria-label="แสดง/ซ่อนสารบัญ" title="แสดง/ซ่อนสารบัญ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <button class="brand" id="brand" aria-label="หน้าแรก"><span class="l1">HUM</span><span class="l2">noi</span></button>
+      <button class="brand" id="brand" aria-label="หน้าแรก"><span class="l1">Payap</span><span class="l2">A+</span></button>
       <form class="search" id="sform" onsubmit="return false"><input id="q" placeholder="ค้นหา เช่น femur, biceps, ซี่โครง" autocomplete="off" enterkeyhint="search"><button type="submit" class="sbtn" aria-label="ค้นหา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></button><div id="res" class="scroll" hidden></div></form>
       <button id="focusBtn" class="hbtn press" title="ซ่อนแถบทั้งหมด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tx">เต็มจอ</span></button>
     </div>
@@ -470,6 +470,6 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 </div>
 <div id="scrim"></div>
 <div id="book" hidden><div class="bar"><div class="bt"><b id="btitle">สมุดสรุป Anatomy เล่ม 2</b><span id="bfor"></span></div><button class="tbtn" id="bprev" aria-label="หน้าก่อน">‹</button><span id="bnum"></span><button class="tbtn" id="bnext" aria-label="หน้าถัดไป">›</button><button class="tbtn" id="bzout" aria-label="ย่อ">−</button><button class="tbtn" id="bzin" aria-label="ขยาย">+</button><a class="tbtn" id="bpdf" href="notebook.pdf" target="_blank" rel="noopener">PDF</a><button class="tbtn close" id="bclose">ปิด ✕</button></div><div id="bscroll" class="scroll"><img id="bimg" alt="หน้าสมุด"></div></div>
-<script type="module" src="app.js?v=1796566049"></script>
+<script type="module" src="app.js?v=1796566661"></script>
 </body>
 </html>
