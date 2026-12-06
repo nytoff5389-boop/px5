@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <title>HUMnoi</title>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1796564543';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1796566049';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -277,6 +277,10 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 @media (max-width:759px){.hd-nav a.navlink{padding:0 12px;font-size:12.5px}}
 /* ---------- ท่าทาง ---------- */
 .pzlive{background:var(--s2);border:1px solid var(--line2);border-radius:12px;padding:12px;margin:12px 0}
+.pzg{margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)}.pzg-t{display:flex;align-items:baseline;gap:10px}.pzg-t b{font:800 30px/1 Inter,sans-serif;color:var(--ac);font-variant-numeric:tabular-nums;min-width:74px}.pzg-t span{color:var(--tx);font-weight:600;font-size:14px}
+.pzbar{position:relative;height:10px;border-radius:5px;background:var(--s3);margin:10px 0 6px;overflow:visible}.pzbar .f{position:absolute;top:0;bottom:0;background:var(--ac);border-radius:5px;opacity:.85}.pzbar .z{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--tx2)}.pzbar .c{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:3px solid var(--ac);box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.pzlim{display:flex;justify-content:space-between;color:var(--tx2);font-size:11.5px}.pzparts{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:12.5px;color:var(--tx2)}.pzparts b{color:var(--tx)}
+.pzrom{margin:0;padding-left:18px}.pzrom li{margin:3px 0}.pzsrc{color:var(--tx2);font-size:12px;margin:6px 0 0}.pzmp{margin:8px 0;color:var(--tx2);font-size:13.5px}.pzmp b{color:var(--tx)}
 .pzph{min-height:46px}.pzph b{display:block;font-size:20px;color:var(--ac);line-height:1.2}.pzph span{color:var(--tx2);font-size:13.5px}
 .pzctl{display:flex;gap:8px;margin-top:10px}.pzctl button{flex:1;min-height:40px;border-radius:8px;background:var(--s3);color:var(--tx);font-weight:600}
 .pzdl{margin:0}.pzdl dt{font-weight:700;margin-top:8px;padding:2px 8px;border-radius:6px;display:inline-block;transition:background .2s,color .2s}.pzdl dd{margin:2px 0 0 8px;color:var(--tx2);font-size:13.5px}
@@ -342,7 +346,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 /* หน้าดาวน์โหลด: เริ่มโหลดไฟล์โมเดลทันทีที่เปิดหน้า (ระหว่างกรอกรหัสก็โหลดอยู่เบื้องหลัง)
    แล้วส่งข้อมูลให้ app.js ใช้ต่อ ไม่ต้องโหลดซ้ำ */
 (function () {
-  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796564543', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796564543', sz: 2333912 }];
+  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796566049', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796566049', sz: 2333912 }];
   var $ = function (i) { return document.getElementById(i); }, got = {}, tot = 0, appReady = false, musOk = false, closed = false, t0 = Date.now();
   F.forEach(function (f) { tot += f.sz; got[f.k] = 0; });
   var mb = function (b) { return (b / 1048576).toFixed(1); };
@@ -466,6 +470,6 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 </div>
 <div id="scrim"></div>
 <div id="book" hidden><div class="bar"><div class="bt"><b id="btitle">สมุดสรุป Anatomy เล่ม 2</b><span id="bfor"></span></div><button class="tbtn" id="bprev" aria-label="หน้าก่อน">‹</button><span id="bnum"></span><button class="tbtn" id="bnext" aria-label="หน้าถัดไป">›</button><button class="tbtn" id="bzout" aria-label="ย่อ">−</button><button class="tbtn" id="bzin" aria-label="ขยาย">+</button><a class="tbtn" id="bpdf" href="notebook.pdf" target="_blank" rel="noopener">PDF</a><button class="tbtn close" id="bclose">ปิด ✕</button></div><div id="bscroll" class="scroll"><img id="bimg" alt="หน้าสมุด"></div></div>
-<script type="module" src="app.js?v=1796564543"></script>
+<script type="module" src="app.js?v=1796566049"></script>
 </body>
 </html>

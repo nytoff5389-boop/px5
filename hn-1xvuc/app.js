@@ -2,9 +2,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { DATA, SECS, LESSONS } from './data.js?v=1796564543';
-import { MDATA, MSECS, MLESSONS } from './data_m.js?v=1796564543';
-import { createPoser, MOVES, MOVE_DEF } from './pose.js?v=1796564543';
+import { DATA, SECS, LESSONS } from './data.js?v=1796566049';
+import { MDATA, MSECS, MLESSONS } from './data_m.js?v=1796566049';
+import { createPoser, MOVES, MOVE_DEF } from './pose.js?v=1796566049';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -93,7 +93,7 @@ const st = { pose: null, peel: false, peeled: new Set(), boneCtx: true, lstyle: 
 /* ---------- load ---------- */
 const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 const PRE = window.HN_PRE, SPL = window.HN_SPLASH;
-Promise.all([fetch('landmarks.json?v=1796564543').then(r => r.json()).catch(() => LMJ), PRE ? PRE.skel.then(b => loader.parseAsync(b, '')) : loader.loadAsync('skeleton.glb?v=1796564543')]).then(([lm, g]) => {
+Promise.all([fetch('landmarks.json?v=1796566049').then(r => r.json()).catch(() => LMJ), PRE ? PRE.skel.then(b => loader.parseAsync(b, '')) : loader.loadAsync('skeleton.glb?v=1796566049')]).then(([lm, g]) => {
   LMJ = lm; root = g.scene; scene.add(root); root.updateMatrixWorld(true);
   root.traverse(o => prepMesh(o, meshes));
   boneMeshes = meshes.slice();
@@ -106,7 +106,7 @@ const musColor = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCode
 function loadMuscles() {
   if (musLoading) return musLoading;
   if (!(PRE && PRE.musDone())) toast('กำลังโหลดกล้ามเนื้อ…', 'ครั้งแรกใช้เวลาสักครู่');
-  musLoading = Promise.all([fetch('m_landmarks.json?v=1796564543').then(r => r.json()), (PRE ? PRE.mus.then(b => b ? loader.parseAsync(b, '') : loader.loadAsync('muscles.glb?v=1796564543')) : loader.loadAsync('muscles.glb?v=1796564543'))]).then(([lm, g]) => {
+  musLoading = Promise.all([fetch('m_landmarks.json?v=1796566049').then(r => r.json()), (PRE ? PRE.mus.then(b => b ? loader.parseAsync(b, '') : loader.loadAsync('muscles.glb?v=1796566049')) : loader.loadAsync('muscles.glb?v=1796566049'))]).then(([lm, g]) => {
     Object.assign(LMJ.landmarks, lm.landmarks); musRoot = g.scene; scene.add(musRoot); musRoot.updateMatrixWorld(true);
     musRoot.traverse(o => prepMesh(o, musMeshes)); musMeshes.forEach(m => { m.userData.mus = true; m.renderOrder = 1; });
   });
@@ -260,7 +260,7 @@ function startPose(id, o = {}) {
   if (!o.nohist && st.pose !== id) push();
   Object.assign(st, { pose: id, scope: rootSec(), iso: null, entry: null, lesson: null, interior: false, focus: null }); render();
 }
-function stopPose() { if (poser && poser.active) poser.stop(); showPlane(null); poseLabel = ''; }
+function stopPose() { if (poser && poser.active) poser.stop(); showPlane(null); poseLabel = ''; fxOff(); }
 function poseFocus(mv) {
   const B = n => boneMeshes.filter(m => n.some(r => r.test(m.userData.n)));
   const f = { arm: [/^(humerus|radius|ulna|scaphoid|lunate|triquetrum|pisiform|trapez|capitate|hamate|metacarpal|phalanx_h)/],
@@ -275,8 +275,12 @@ function poseFocus(mv) {
 function posePanelHTML() {
   const mv = MOVES.find(m => m.id === st.pose), terms = [...new Set([...(mv.phase || []), ...(mv.frames || []).map(f => f[2]), mv.label || ''].filter(Boolean).map(t => t.replace(/ \(.*/, '')))];
   let h = `<header><div class="kicker">ท่าทาง · ${esc(mv.g)}</div><h2>${esc(mv.t)}</h2><p class="th">${esc(mv.th)}</p></header>${pgBtns(mv.pg, mv.t)}`;
-  if (mv.frames || mv.fn) h += `<div class="pzlive"><div class="pzph" id="pzPhase">—</div><div class="pzctl"><button class="press" id="pzPlay"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:-3px;margin-right:6px"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>หยุดชั่วคราว</button><button class="press" id="pzStop">ท่ามาตรฐาน</button></div></div>`;
+  if (mv.frames || mv.fn) h += `<div class="pzlive"><div class="pzph" id="pzPhase">—</div><div class="pzctl"><button class="press" id="pzPlay"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:-3px;margin-right:6px"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>หยุดชั่วคราว</button><button class="press" id="pzSpd">${poser && poser.speed < 1 ? 'ความเร็ว 0.5×' : 'ความเร็ว 1×'}</button><button class="press" id="pzStop">ท่ามาตรฐาน</button></div>${gaugeHTML(mv)}</div>`;
   if (terms.length) h += sec('คำศัพท์ในท่านี้', `<dl class="pzdl">${terms.map(t => `<dt data-term="${esc(t)}">${esc(t)}</dt><dd>${esc(MOVE_DEF[t] || '')}</dd>`).join('')}</dl>`);
+  if (mv.extra) h += `<p class="hint">ท่าเสริม · ไม่มีในสไลด์สรุปบทที่ 1 (เพิ่มให้ครบตามหลักการเคลื่อนไหวของข้อต่อ)</p>`;
+  if (mv.mp) h += `<p class="pzmp">ระนาบการเคลื่อนไหว: <b>${{ sagittal: 'Sagittal plane', frontal: 'Frontal (coronal) plane', transverse: 'Transverse plane' }[mv.mp]}</b></p>`;
+  if (mv.rom) h += sec('ช่วงการเคลื่อนไหวปกติ (normal ROM)', `<ul class="pzrom">${mv.rom.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p class="pzsrc">ค่ามาตรฐานผู้ใหญ่ตาม AAOS · CDC Normal Joint Study (Soucie et al., 2011)${/neck/.test(mv.id) ? ' · Youdas et al., 1992' : ''} — แต่ละคนต่างกันตามอายุและเพศ</p>`);
+  if (mv.note) h += sec('หลักการเคลื่อนไหว', `<ul class="pzrom">${mv.note.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`);
   if (mv.def) h += sec(mv.plane ? 'ความหมาย' : 'ลักษณะ', `<ol>${mv.def.map(d => `<li>${esc(d)}</li>`).join('')}</ol>`);
   if (MODE === 'mus') h += `<p class="hint">โหมดกล้ามเนื้อ: กล้ามเนื้อที่ข้ามข้อต่อจะยืด/งอตามการเคลื่อนไหว (เป็นการจำลองแบบง่าย)</p>`;
   const grp = MOVES.filter(m => m.g === mv.g && m.id !== mv.id);
@@ -284,15 +288,74 @@ function posePanelHTML() {
   h += sec('ท่าทั้งหมด', `<div class="chips">${[...new Set(MOVES.map(m => m.g))].map(g => `<button class="press" data-pz="${MOVES.find(m => m.g === g).id}">${esc(g)}</button>`).join('')}</div>`);
   return h;
 }
+function gaugeHTML(mv) {
+  if (!mv.meas) return '';
+  const [lo, hi] = mv.meas.rom, z = (0 - lo) / (hi - lo) * 100;
+  return `<div class="pzg"><div class="pzg-t"><b id="pzDeg">0°</b><span id="pzDn"></span></div><div class="pzbar"><i class="z" style="left:${z}%"></i><i class="f" id="pzFill"></i><i class="c" id="pzCur"></i></div><div class="pzlim"><span>${lo < 0 ? esc(mv.meas.neg) + ' ' + -lo : lo}°</span><span>ช่วงปกติ</span><span>${esc(mv.meas.pos)} ${hi}°</span></div><div class="pzparts" id="pzParts"></div></div>`;
+}
+let gLast = '';
+function syncGauge() {
+  const g = poser && poser.gauge(), mv = MOVES.find(m => m.id === st.pose); if (!g || !mv || !mv.meas) return;
+  const v = Math.round(g.val), key = v + '|' + (g.parts || []).map(p => Math.round(p[1])).join(','); if (key === gLast) return; gLast = key;
+  const e = $('#pzDeg'); if (!e) return;
+  const [lo, hi] = g.rom, P = x => Math.max(0, Math.min(100, (x - lo) / (hi - lo) * 100)), z = P(0), c = P(g.val);
+  e.textContent = Math.abs(v) + '°'; $('#pzDn').textContent = Math.abs(v) < 1 ? 'ท่ามาตรฐาน (0°)' : g.name;
+  $('#pzCur').style.left = c + '%'; Object.assign($('#pzFill').style, { left: Math.min(z, c) + '%', width: Math.abs(c - z) + '%' });
+  if (g.parts) $('#pzParts').innerHTML = g.parts.map(([t, d]) => `<span>${esc(t)} <b>${Math.round(d)}°</b></span>`).join('');
+}
+// ---- ส่วนโค้งองศาที่ข้อต่อ + เส้นทางการเคลื่อนที่ (3D) ----
+let pzFx = null, trail = [], trailMv = null;
+const ACC = 0xff9000, ARC_N = 40, TRAIL_N = 150;
+function fxInit() {
+  const g = new THREE.Group(); g.renderOrder = 30;
+  const mat = o => Object.assign(o, { depthTest: false, depthWrite: false, transparent: true });
+  const sector = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(ARC_N * 9), 3)), mat(new THREE.MeshBasicMaterial({ color: ACC, opacity: .22, side: THREE.DoubleSide })));
+  const arcL = new THREE.Line(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array((ARC_N + 1) * 3), 3)), mat(new THREE.LineBasicMaterial({ color: ACC })));
+  const rays = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3)), mat(new THREE.LineBasicMaterial({ color: 0xffffff, opacity: .75 })));
+  const tr = new THREE.Line(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(TRAIL_N * 3), 3)).setAttribute('color', new THREE.BufferAttribute(new Float32Array(TRAIL_N * 3), 3)), mat(new THREE.LineBasicMaterial({ vertexColors: true, opacity: .95 })));
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 112; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const spr = new THREE.Sprite(mat(new THREE.SpriteMaterial({ map: tex, sizeAttenuation: false })));
+  [sector, arcL, rays, tr, spr].forEach(o => { o.renderOrder = 30; o.frustumCulled = false; g.add(o); });
+  scene.add(g); return { g, sector, arcL, rays, tr, spr, cv, tex, txt: '' };
+}
+function poseFx() {
+  if (!poser || !st.pose) return;
+  const F = pzFx || (pzFx = fxInit()); F.g.visible = true;
+  const a = poser.arc(), on = !!a; [F.sector, F.arcL, F.rays, F.spr].forEach(o => o.visible = on);
+  if (a) {
+    const sp = F.sector.geometry.attributes.position.array, ap = F.arcL.geometry.attributes.position.array, rp = F.rays.geometry.attributes.position.array, v = V3(), w = V3();
+    const pt = k => v.copy(a.from).applyAxisAngle(a.axis, a.ang * Math.PI / 180 * k).multiplyScalar(a.r).add(a.pivot);
+    for (let i = 0; i <= ARC_N; i++) { pt(i / ARC_N); ap.set([v.x, v.y, v.z], i * 3); if (i) { sp.set([a.pivot.x, a.pivot.y, a.pivot.z, w.x, w.y, w.z, v.x, v.y, v.z], (i - 1) * 9); } w.copy(v); }
+    const e0 = a.from.clone().multiplyScalar(a.r * 1.25).add(a.pivot), e1 = pt(1).sub(a.pivot).multiplyScalar(1.25).add(a.pivot);
+    rp.set([a.pivot.x, a.pivot.y, a.pivot.z, e0.x, e0.y, e0.z, a.pivot.x, a.pivot.y, a.pivot.z, e1.x, e1.y, e1.z]);
+    [F.sector, F.arcL, F.rays].forEach(o => { o.geometry.attributes.position.needsUpdate = true; o.geometry.computeBoundingSphere(); });
+    pt(.5).sub(a.pivot).multiplyScalar(1.45).add(a.pivot); F.spr.position.copy(v);
+    const t = Math.round(Math.abs(a.ang)) + '°';
+    if (t !== F.txt) { F.txt = t; const c = F.cv.getContext('2d'); c.clearRect(0, 0, 256, 112); c.font = '800 64px Inter, "IBM Plex Sans Thai", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.lineWidth = 12; c.strokeStyle = 'rgba(0,0,0,.85)'; c.strokeText(t, 128, 58); c.fillStyle = '#ff9000'; c.fillText(t, 128, 58); F.tex.needsUpdate = true; }
+    const h = .042; F.spr.scale.set(h * 256 / 112, h, 1);
+  }
+  const p = poser.trace();
+  if (trailMv !== st.pose) { trail = []; trailMv = st.pose; }
+  if (p && (!trail.length || trail[trail.length - 1].distanceToSquared(p) > 4e-6)) { trail.push(p); if (trail.length > TRAIL_N) trail.shift(); }
+  F.tr.visible = !!p && trail.length > 1;
+  if (F.tr.visible) {
+    const P = F.tr.geometry.attributes.position.array, C = F.tr.geometry.attributes.color.array, n = trail.length, c0 = new THREE.Color(0x2a2a2a), c1 = new THREE.Color(ACC), c = new THREE.Color();
+    trail.forEach((q, i) => { P.set([q.x, q.y, q.z], i * 3); c.copy(c0).lerp(c1, Math.pow(i / (n - 1), 1.4)); C.set([c.r, c.g, c.b], i * 3); });
+    F.tr.geometry.setDrawRange(0, n); F.tr.geometry.attributes.position.needsUpdate = true; F.tr.geometry.attributes.color.needsUpdate = true;
+  }
+}
+function fxOff() { if (pzFx) pzFx.g.visible = false; trail = []; trailMv = null; gLast = ''; }
 function syncPoseLabel() {
   const l = poser ? poser.label : ''; if (l === poseLabel) return; poseLabel = l;
   const e = $('#pzPhase'); if (e) { e.innerHTML = l ? `<b>${esc(l)}</b><span>${esc(MOVE_DEF[l.replace(/ \(.*/, '')] || '')}</span>` : '<span>ท่ามาตรฐาน</span>'; }
   $$('.pzdl dt').forEach(d => d.classList.toggle('on', !!l && l.startsWith(d.dataset.term)));
 }
 $('#pbody').addEventListener('click', e => {
-  const t = e.target.closest('[data-pz],#pzPlay,#pzStop'); if (!t) return; e.preventDefault(); e.stopPropagation();
+  const t = e.target.closest('[data-pz],#pzPlay,#pzStop,#pzSpd'); if (!t) return; e.preventDefault(); e.stopPropagation();
   if (t.dataset.pz) return startPose(t.dataset.pz);
-  if (t.id === 'pzStop') { st.pose = null; return openScope(rootSec()); }
+  if (t.id === 'pzStop') { const go = () => { if (st.pose) { st.pose = null; openScope(rootSec()); } }; if (poser && poser.active) { if (!poser.playing) poser.pause(false); poser.home(go); } else go(); return; }
+  if (t.id === 'pzSpd' && poser) { poser.setSpeed(poser.speed < 1 ? 1 : 0.5); t.textContent = poser.speed < 1 ? 'ความเร็ว 0.5×' : 'ความเร็ว 1×'; return; }
   if (t.id === 'pzPlay' && poser) { const p = poser.playing; poser.pause(p); t.innerHTML = p ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:-3px;margin-right:6px"><path d="M7 5v14l12-7z"/></svg>เล่นต่อ' : '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:-3px;margin-right:6px"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>หยุดชั่วคราว'; need(); }
 }, true);
 
@@ -941,7 +1004,7 @@ document.addEventListener('touchmove', e => { if (!e.target.closest('.scroll')) 
 R.setAnimationLoop(() => {
   if (tw) { let k = Math.min(1, (performance.now() - tw.t0) / 550); k = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; ctl.target.lerpVectors(tw.ft, tw.t, k); cam.position.lerpVectors(tw.fp, tw.p, k); if (k >= 1) { tw = null; occDirty = true; } motion(); dirty = true; }
   ctl.update();
-  if (poser && poser.tick(performance.now())) { dirty = true; syncPoseLabel(); }
+  if (poser && poser.tick(performance.now())) { dirty = true; syncPoseLabel(); syncGauge(); poseFx(); }
   if (!dirty) return; dirty = false;
   if (st.interior && st.iso) { const m = byName[st.iso[0]]; const c = m.userData.inAxis ? m.userData.inAxis.at(.5).c : visBox.getCenter(V3()); const n = ctl.target.clone().sub(cam.position).normalize(); clip.setFromNormalAndCoplanarPoint(n, c); }
   drawLabels();
@@ -950,4 +1013,4 @@ R.setAnimationLoop(() => {
     if (k >= 1) pinTw = null; dirty = true; }
   labelItems.forEach(it => it.spr && sizeSprite(it)); R.render(scene, cam); adapt(performance.now());
 });
-window.__humnoi = { startPose, getPoser, setMode, get mode() { return MODE; }, musMeshes: () => musMeshes, R, st, meshes, byName, cam, ctl, openEntry, openScope, setFocus, frame, visibleList, DIRS, labelItems: () => labelItems };
+window.__humnoi = { fx: () => pzFx, startPose, getPoser, poseTick: () => { syncPoseLabel(); syncGauge(); poseFx(); need(); }, setMode, get mode() { return MODE; }, musMeshes: () => musMeshes, R, st, meshes, byName, cam, ctl, openEntry, openScope, setFocus, frame, visibleList, DIRS, labelItems: () => labelItems };

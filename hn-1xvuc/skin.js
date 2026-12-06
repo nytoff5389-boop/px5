@@ -1,8 +1,8 @@
 // HUMnoi · หน้าผิวหนังและเนื้อเยื่อ (บทที่ 2) — โมเดล 3D + หมุดชี้ + แผงข้อมูล + สไลด์
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1796564543';
-import { buildModel } from './skin_models.js?v=1796564543';
+import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1796566049';
+import { buildModel } from './skin_models.js?v=1796566049';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
